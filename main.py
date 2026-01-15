@@ -16,30 +16,27 @@ DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 # CONFIG
 # -----------------------------------------------------------------------
 
-EXPERIMENT = 3   # 1=5MNIST, 2=5Datasets,  3=cifar 10
+EXPERIMENT = 3   # 1=MNIST, 2=5Datasets,  3=cifar 10
 ENCODER = "SideNets"  # LevelNets  SideNets
-
-lear_rep=False
-eval=True
-
-lin_class=True  # lineare classifer,  False : prototype
-TIL = True
-CIL = False
-
+lear_rep=True # True: train autoencoder for representation learning, False: evval must True for evaluation only
+eval=False      # True: evaluation, False: lin_class, TIL, CIL vlaues (True of False ) has no efffect
+lin_class=True  # True:  linear classifer evaluation,  False : prototype evaluation
+TIL = True      # True:  Eval on TIL 
+CIL = False     # True:  Eval on CIL
 rat=1.0  #### samples per class when building prototypes
 lamb=2
-epochs_rep = 50
-epochs_cil = 150
-epochs_til = 150
-BATCH = 32
-lr_rep = 0.001
-lr_cil =1e-3
-lr_til =1e-3
+epochs_rep = 50  # learning rate for training the autoencoders
+epochs_cil = 150 # Epochs for training the linear classifier for CIL
+epochs_til = 150 # Epochs for  training the linear classifier for TIL
+BATCH = 32 
+lr_rep = 0.001 
+lr_cil =1e-3      # learning rate for training the linear classifier for CIL 
+lr_til =1e-3      # learning rate for training the linear classifier for TIL
+
+
+
 CHECKPOINTS = Path("./checkpoints")
 CHECKPOINTS.mkdir(exist_ok=True)
-
-
-
 
 def print_config():
     print("\n" + "="*60)
@@ -585,6 +582,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
