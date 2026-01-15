@@ -69,10 +69,7 @@ five_data
        automobile/
        ...
 ```
-
-## Continual represetnation learning
-Create checkpoints/ folder
-When training the represetnations using EWC either for LevelNets or SideNets, the parameters should be changed accordingly:
+## Variable to change for training and evaluation in main.py
 ```
 EXPERIMENT = 3   # 1=5MNIST, 2=5Datasets,  3=cifar 10
 ENCODER = "SideNets"  # LevelNets  SideNets
@@ -90,6 +87,14 @@ BATCH = 32
 lr_rep = 0.001 
 lr_cil =1e-3      # learning rate for training the linear classifier for CIL 
 lr_til =1e-3      # learning rate for training the linear classifier for TIL
+```
+## Continual represetnation learning
+Create checkpoints/ folder
+When training the represetnations using EWC either for LevelNets or SideNets, the parameters should be changed accordingly:
+```
+EXPERIMENT = 1    # 1=5MNIST, 2=5Datasets,  3=cifar 10
+ENCODER = "SideNets"  # LevelNets  SideNets
+lear_rep=True #  True to train the autoencoders
 ```
 After traing the represetnations, in the checkpoint folder the learnt represetnat for LevelNets will be :
 ```
