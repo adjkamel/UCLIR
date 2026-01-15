@@ -121,7 +121,7 @@ For CIFAR-10 : exp id =3
 Then run: python main.py
 ```
 ### Linear Classifier
-Change the parameters accordingly:
+Change the variables accordingly:
 ```
 lear_rep=False 
 eval=True 
@@ -135,8 +135,8 @@ python main.py
 ```
 
 ### Prototyping
-Change the parameters accordingly:
-Then run:
+Change the variables accordingly:
+```
 lear_rep=False 
 eval=True 
 lin_class=False  
