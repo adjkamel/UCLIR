@@ -10,7 +10,7 @@ This repository contian code of the paper: UCLIR: Unsupervised Continual Learnin
 
 ## Data
 
-For MNIST Digits and CIFAR-10 datasets must follow below hierarchy with images in PNG format:
+MNIST Digits and CIFAR-10 datasets must follow below hierarchy with images in PNG format:
 
 ```
 mnistD/                       
@@ -32,7 +32,7 @@ cifar10
        automobile/
       ...     
 ```
-For 5-Datasets, each dataset (mnist, notMNIST, SVHN, Fashion-MNIST,  CIFAR-10) must follow similar format like mnist and CIFAR-10 above, then put all the training data folders of all the datasets in one train/ folder, and all the testing data folders of all the datasets in one test/folder. Since notMNIST dataset has the same class names as MNIST, rename the class folders as n0, n1,..., n9. After puting all together, it is considered as one dataset with 5 tasks, the heirarchy should be like this:
+In the case of 5-Datasets, each dataset (mnist, notMNIST, SVHN, Fashion-MNIST,  CIFAR-10) must follow similar format like mnist and CIFAR-10 above, then put all the training data folders of all the datasets in one train/ folder, and all the testing data folders of all the datasets in one test/folder. Since notMNIST dataset has the same class names as MNIST, rename the class folders as n0, n1,..., n9. After puting all together, it is considered as one dataset with 5 tasks, the heirarchy should be like this:
 
 ```
 five_data
@@ -122,9 +122,7 @@ For CIFAR-10 : exp id =3
     ...
     SideNets_exp3_task5.pth
 ```
-```
-Then run: python main.py
-```
+
 ### Linear Classifier
 Change the variables accordingly:
 ```
