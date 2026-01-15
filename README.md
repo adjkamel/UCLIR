@@ -34,6 +34,7 @@ cifar10
 
 For 5-Datasets, each dataset (mnist, notMNIST, SVHN, Fashion-MNIST,  CIFAR-10) must follow similar format like mnist and CIFAR-10 above, then put all the training data folders of all the datasets in one train/ folder, and all the testing data folders of all the datasets in one test/folder. Since notMNIST dataset has the same class names as MNIST, rename the class folders as n0, n1,..., n9. After puting all together, it is considered as one dataset with 5 tasks, the heirarchy should be like this:
 
+```
 five_data
     train/                    
        0/
@@ -70,9 +71,7 @@ five_data
 ```
 
 ## Continual represetnation learning
-
 Create checkpoints/ folder
-
 When training the represetnations using EWC either for LevelNets or SideNets, the parameters should be changed accordingly:
 ```
 EXPERIMENT = 3   # 1=5MNIST, 2=5Datasets,  3=cifar 10
@@ -123,28 +122,28 @@ Then run: python main.py
 ```
 ### Linear Classifier
 Change the parameters accordingly:
-
+```
 lear_rep=False 
 eval=True 
 lin_class=True  
 TIL = True      
 CIL = True    
-
 ```
-Then run: python main.py
+Then run:
 ```
-
+python main.py
+```
 
 ### Prototyping
-
 Change the parameters accordingly:
-
+Then run:
 lear_rep=False 
 eval=True 
 lin_class=False  
 TIL = True      
 CIL = True    
-
 ```
-Then run: python main.py
+Then run: 
+```
+python main.py
 ```
