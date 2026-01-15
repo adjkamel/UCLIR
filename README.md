@@ -1,6 +1,6 @@
 # UCLIR
 
-This repository contian code of the paper: UCLIR: Unsupervised Continual Learning using Independet Representations
+This repository contian code of the paper: UCLIR: Unsupervised Continual Learning using Independent Representations
 
 ## Environment
 
