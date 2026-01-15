@@ -10,10 +10,7 @@ This repository contian code of the paper: UCLIR: Unsupervised Continual Learnin
 
 ## Data
 
-
-
 For MNIST Digits and CIFAR-10 datasets must follow below hierarchy with images in PNG format:
-
 
 ```
 mnistD/                       
@@ -21,18 +18,15 @@ mnistD/
        0/ 
        1/
        ...
-       
      test/                     
        0/               
        1/
       ...
-
 cifar10
     train/                    
        airplane/ 
        automobile/
        ...
-
      test/                     
        airplane/               
        automobile/
@@ -42,7 +36,7 @@ For 5-Datasets, each dataset (mnist, notMNIST, SVHN, Fashion-MNIST,  CIFAR-10) m
 
 five_data
     train/                    
-       0/ 
+       0/
        1/
        ...
        n0/ 
@@ -56,8 +50,7 @@ five_data
        ...
        airplane/ 
        automobile/
-       ...       
-
+       ...
      test/                     
        0/ 
        1/
@@ -76,25 +69,82 @@ five_data
        ...
 ```
 
+## Continual represetnation learning
 
+Create checkpoints/ folder
 
-## Continual Represetnation learning
-
-When training the represetnations using EWC either for LevelNets or SideNets, the parameters should be changed in the main file 
-
+When training the represetnations using EWC either for LevelNets or SideNets, the parameters should be changed accordingly:
+```
 EXPERIMENT = 3   # 1=5MNIST, 2=5Datasets,  3=cifar 10
-ENCODER = "LevelNets"  # or LevelNets  SideNets
-lear_rep=True # train linear represetnations
-eval=False # no evaluation yet
+ENCODER = "SideNets"  # LevelNets  SideNets
+lear_rep=True # True: train autoencoder for representation learning, False: evval must True for evaluation only
+eval=False      # True: evaluation, False: lin_class, TIL, CIL vlaues (True of False ) has no efffect
+lin_class=True  # True:  linear classifer evaluation,  False : prototype evaluation
+TIL = True      # True:  Eval on TIL 
+CIL = False     # True:  Eval on CIL
 rat=1.0  #### samples per class when building prototypes
 lamb=2
-epochs_rep = 50 
-BATCH = 32
-lr_rep = 0.001
+epochs_rep = 50  # learning rate for training the autoencoders
+epochs_cil = 150 # Epochs for training the linear classifier for CIL
+epochs_til = 150 # Epochs for  training the linear classifier for TIL
+BATCH = 32 
+lr_rep = 0.001 
+lr_cil =1e-3      # learning rate for training the linear classifier for CIL 
+lr_til =1e-3      # learning rate for training the linear classifier for TIL
+```
+After traing the represetnations, in the checkpoint folder the learnt represetnat for LevelNets will be :
+```
+For MNIST: exp id =1
+    LevelNets_exp1_task1.pth
+    ...
+    LevelNets_exp1_task5.pth
+    SideNets_exp1_task1.pth
+    ...
+    SideNets_exp1_task5.pth
+    
+For 5-Datasets: exp id =2
+    LevelNets_exp2_task1.pth
+    ...
+    LevelNets_exp2_task5.pth
+    SideNets_exp2_task1.pth
+    ...
+    SideNets_exp2_task5.pth
 
-
+For CIFAR-10 : exp id =3
+    LevelNets_exp3_task1.pth
+    ...
+    LevelNets_exp3_task5.pth
+    SideNets_exp3_task1.pth
+    ...
+    SideNets_exp3_task5.pth
+```
+```
+Then run: python main.py
+```
 ### Linear Classifier
-After 
+Change the parameters accordingly:
+
+lear_rep=False 
+eval=True 
+lin_class=True  
+TIL = True      
+CIL = True    
+
+```
+Then run: python main.py
+```
 
 
 ### Prototyping
+
+Change the parameters accordingly:
+
+lear_rep=False 
+eval=True 
+lin_class=False  
+TIL = True      
+CIL = True    
+
+```
+Then run: python main.py
+```
