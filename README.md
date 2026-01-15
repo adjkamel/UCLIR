@@ -96,6 +96,10 @@ EXPERIMENT = 1    # 1=5MNIST, 2=5Datasets,  3=cifar 10
 ENCODER = "SideNets"  # LevelNets  SideNets
 lear_rep=True #  True to train the autoencoders
 ```
+Then run:
+```
+python main.py
+```
 After traing the represetnations, in the checkpoint folder the learnt represetnat for LevelNets will be :
 ```
 For MNIST: exp id =1
