@@ -69,6 +69,22 @@ five_data
        automobile/
        ...
 ```
+
+In the case of Tiny ImageNet, the class folders shoud be named from 0 to 199 (200 classes), each class folder contain the images of one class of the dataset.
+
+```
+tinyImagenet
+    train/                    
+       0/
+       1/
+       ...
+       199/ 
+     test/                     
+       0/
+       1/
+       ...
+       199/ 
+```
 ## Variable to change for training and evaluation in main.py
 ```
 EXPERIMENT = 3   # 1=5MNIST, 2=5Datasets,  3=cifar 10
