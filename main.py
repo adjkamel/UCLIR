@@ -16,7 +16,7 @@ DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 # CONFIG
 # -----------------------------------------------------------------------
 
-EXPERIMENT = 3   # 1=MNIST, 2=5Datasets,  3=cifar 10
+EXPERIMENT = 3   # 1=MNIST, 2=5Datasets,  3=cifar-10,  4=Tiny ImageNet
 ENCODER = "SideNets"  # LevelNets  SideNets
 lear_rep=True # True: train autoencoder for representation learning, False: evval must True for evaluation only
 eval=False      # True: evaluation, False: lin_class, TIL, CIL vlaues (True of False ) has no efffect
@@ -39,15 +39,13 @@ CHECKPOINTS = Path("./checkpoints")
 CHECKPOINTS.mkdir(exist_ok=True)
 
 def print_config():
-    print("\n" + "="*60)
-    print("Experiments settings")
-    print("="*60)
 
     print(f"Experiment ID     : {EXPERIMENT}")
     print("Datasets:")
-    print("  1 : 5MNIST")
-    print("  2 : Permuted MNIST")
-    print("  3 : (unused)")
+    print("  1 : 5-Splits MNIST")
+    print("  2 : 5-Splits CIFAR-10")
+    print("  3 : 5-Datasets")
+    print("  3 : 10-Splits Tiny ImageNet")
 
     print("\nModel")
     print(f"  Encoder         : {ENCODER}")
@@ -176,6 +174,31 @@ def get_tasks(experiment):
                 "root": "./"
             }
             for i in range(5)
+        }
+    if experiment == 4:  # tinyImagenet
+
+        datasets_classes = {str(i): i for i in range(200)}
+
+
+        classes = list(range(200))
+
+
+        # Reverse mapping: index -> class name
+        index_to_class = {v: k for k, v in datasets_classes.items()}
+
+        # Return dictionary using comprehension, everything computed inline
+        return {
+            i+1: {
+                "name": "tinyImagenet",
+                "img_size": 64,
+                "selected_classes": {index_to_class[idx]: idx for idx in classes[i*20:(i+1)*20]},  # inline dict
+                "permute": False,
+                "train": True,
+                "grayscale": False,
+                "feat_map": 32,
+                "root": "./"
+            }
+            for i in range(10)
         }
 
     
@@ -582,6 +605,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
