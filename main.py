@@ -12,9 +12,9 @@ import torch.optim as optim
 
 DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 
-# -----------------------------------------------------------------------
-# CONFIG
-# -----------------------------------------------------------------------
+
+# Configuration
+
 
 EXPERIMENT = 3   # 1=MNIST, 2=5Datasets,  3=cifar-10,  4=Tiny ImageNet
 ENCODER = "SideNets"  # LevelNets  SideNets
@@ -72,7 +72,7 @@ def print_config():
 
 
 
-# -----------------------------------------------------------------------
+##########################################
 
 def get_model(name, grayscale=True,feat_map=32):
     if grayscale==True:
@@ -161,7 +161,7 @@ def get_tasks(experiment):
         
         index_to_class = {v: k for k, v in datasets_classes.items()} # Reverse mapping: index to class name
 
-        # Return dictionary using comprehension, everything computed inline
+      
         return {
             i+1: {
                 "name": "cifar10",   #### folder path
@@ -398,11 +398,11 @@ def main():
  
     if eval==True:
 
-        print("---------------- Evlauation ")
+        print("Evlauation:----------------------------------------  ")
 
         if lin_class==True:
 
-            print("---------------- Linear Classifier Evlauation ")
+            print("---------------------------------------- Linear Classifier Evlauation ")
 
             if CIL==True: 
 
@@ -537,11 +537,8 @@ def main():
                     print(f" Prototyping TIL ACC(T:{task_id}) = {acc:.2f}%")
 
 
-                # -------------------------------------------------------------
-                # 3) COMPUTE METRICS: ACC and BWT
-                # -------------------------------------------------------------
 
-                # ACC
+            
                 ACC = sum(final_test_acc[i] for i in final_test_acc) / num_tasks
                 print(f"-------------------- Prototyping:  Average TIL Accuracy= {ACC:.2f}%")
 
@@ -605,6 +602,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
