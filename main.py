@@ -51,19 +51,19 @@ def print_config():
 
     print("\nRepresentation :", lear_rep)
     print("\nLinear Classifier:", lin_class)
-    print("\nTIL Enabled     :", TIL)
-    print("\nCIL Enabled     :", CIL)
-    print("\nEvaluation Mode :", eval)
+    print("\nTIL Enabled:", TIL)
+    print("\nCIL Enabled:", CIL)
+    print("\nEvaluation Mode:", eval)
 
 
     print("\nPrototype ratio :", rat)
-    print("\nLambda          :", lamb)
-    print("\nEpochs (Rep)    :", epochs_rep)
-    print("\nEpochs (CIL)    :", {epochs_cil)
-    print("\nEpochs (TIL)    :", epochs_til)
-    print("\nBatch size      :", BATCH)
-    print("\nLR (Rep)        :", lr_rep)
-    print("\nLR (CIL)        :", lr_cil)
+    print("\nLambda:", lamb)
+    print("\nEpochs (Rep):", epochs_rep)
+    print("\nEpochs (CIL):", {epochs_cil)
+    print("\nEpochs (TIL):", epochs_til)
+    print("\nBatch size:", BATCH)
+    print("\nLR (Rep):", lr_rep)
+    print("\nLR (CIL):", lr_cil)
 
 
 
@@ -599,6 +599,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
