@@ -1,4 +1,4 @@
-# main.py – Continual learning with FIXED EWC computation
+# main.py 
 
 import torch
 from pathlib import Path
@@ -605,6 +605,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
