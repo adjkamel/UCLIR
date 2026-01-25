@@ -1,4 +1,3 @@
-# main.py 
 
 import torch
 from pathlib import Path
@@ -40,34 +39,33 @@ CHECKPOINTS.mkdir(exist_ok=True)
 
 def print_config():
 
-    print(f"Experiment ID     : {EXPERIMENT}")
+    print("Experiment ID     :", EXPERIMENT)
     print("Datasets:")
-    print("  1 : 5-Splits MNIST")
-    print("  2 : 5-Splits CIFAR-10")
-    print("  3 : 5-Datasets")
-    print("  3 : 10-Splits Tiny ImageNet")
+    print("\n1 : 5-Splits MNIST")
+    print("\n2 : 5-Splits CIFAR-10")
+    print("\n3 : 5-Datasets")
+    print("\n4 : 10-Splits Tiny ImageNet")
+    
+    print("\nEncoder         :", ENCODER)
 
-    print("\nModel")
-    print(f"  Encoder         : {ENCODER}")
 
-    print("\nTraining Modes")
-    print(f"  Representation : {lear_rep}")
-    print(f"  Linear Classifier: {lin_class}")
-    print(f"  TIL Enabled     : {TIL}")
-    print(f"  CIL Enabled     : {CIL}")
-    print(f"  Evaluation Mode : {eval}")
+    print("\nRepresentation :", lear_rep)
+    print("\nLinear Classifier:", lin_class)
+    print("\nTIL Enabled     :", TIL)
+    print("\nCIL Enabled     :", CIL)
+    print("\nEvaluation Mode :", eval)
 
-    print("\nHyperparameters")
-    print(f"  Prototype ratio : {rat}")
-    print(f"  Lambda          : {lamb}")
-    print(f"  Epochs (Rep)    : {epochs_rep}")
-    print(f"  Epochs (CIL)    : {epochs_cil}")
-    print(f"  Epochs (TIL)    : {epochs_til}")
-    print(f"  Batch size      : {BATCH}")
-    print(f"  LR (Rep)        : {lr_rep}")
-    print(f"  LR (CIL)        : {lr_cil}")
 
-    print("="*60 + "\n")
+    print("\nPrototype ratio :", rat)
+    print("\nLambda          :", lamb)
+    print("\nEpochs (Rep)    :", epochs_rep)
+    print("\nEpochs (CIL)    :", {epochs_cil)
+    print("\nEpochs (TIL)    :", epochs_til)
+    print("\nBatch size      :", BATCH)
+    print("\nLR (Rep)        :", lr_rep)
+    print("\nLR (CIL)        :", lr_cil)
+
+
 
 
 
@@ -328,12 +326,12 @@ def main():
     all_ewc_data = []  ###################  List of (fisher_dict, params_dict) tuples
 
 
-    print(f"\n -----------------------  Start of Continual Representaion Learning ")
+    print(f"\n ##################  Start of Continual Representaion Learning ")
 
     for task_id in sorted(tasks.keys()):
 
 
-        print(f"\n -----------------------  Train Task: {task_id}")
+        print(f"\n ##################  Train Task: {task_id}")
 
         cfg = tasks[task_id]
 
@@ -391,18 +389,18 @@ def main():
         current_task_tag = f"exp{EXPERIMENT}_task{task_id}" 
         previous_task_tag = current_task_tag
 
-    print("-------- End of Continual Representaion Learning \n")
+    print("################## End of Continual Representaion Learning \n")
 
 
 
  
     if eval==True:
 
-        print("Evlauation:----------------------------------------  ")
+        print("Evlauation:##################  ")
 
         if lin_class==True:
 
-            print("---------------------------------------- Linear Classifier Evlauation ")
+            print("################## Linear Classifier Evlauation ")
 
             if CIL==True: 
 
@@ -460,7 +458,7 @@ def main():
 
                 for t, a in cil_acc.items():
                     print(f"Task {t}: {a:.2f}%")
-                print(f"\n -------------------- Linear Classifier: Average CIL Accuracy = {avg_acc:.2f}%")
+                print(f"\n ################## Linear Classifier: Average CIL Accuracy = {avg_acc:.2f}%")
 
 
             if TIL == True:
@@ -505,14 +503,14 @@ def main():
                     )
                     
                     til_results[task_id] = acc
-                    print(f" -------------------- TIL ACC on task {task_id}: {acc:.2f}%")
+                    print(f" ################## TIL ACC on task {task_id}: {acc:.2f}%")
             
                 avg_til = sum(til_results.values()) / len(til_results)
-                print(f"\n  -------------------- Linear Classifier: Average TIL Accuracy: {avg_til:.2f}%")
+                print(f"\n  ################## Linear Classifier: Average TIL Accuracy: {avg_til:.2f}%")
 
         else: #### prototype
 
-            print("---------------- Prototyping Evlauation")
+            print("################## Prototyping Evlauation")
 
             if  TIL == True:
 
@@ -529,7 +527,7 @@ def main():
                 final_test_acc = {}
 
                 for task_id in sorted(tasks.keys()):
-                    print(f"\n------------------- Testing Final model on task {task_id} ")
+                    print(f"\n############# Testing Final model on task {task_id} ")
                     cfg = tasks[task_id]
                     test_loader = make_loader(cfg, train=False)
                     acc = test_with_prototypes(final_model, test_loader, all_prototypes[task_id], DEVICE)
@@ -540,7 +538,7 @@ def main():
 
             
                 ACC = sum(final_test_acc[i] for i in final_test_acc) / num_tasks
-                print(f"-------------------- Prototyping:  Average TIL Accuracy= {ACC:.2f}%")
+                print(f"############# Prototyping:  Average TIL Accuracy= {ACC:.2f}%")
 
       
 
@@ -552,7 +550,7 @@ def main():
                 for task_id in sorted(tasks.keys()):
                     print(f"\n--- Prototype CIL of task {task_id} ---")
 
-                    # -------- Load model at task t --------
+                    #  Load model at task t 
                     model, model_name = get_model(
                         ENCODER,
                         tasks[task_id]["grayscale"],
@@ -564,23 +562,23 @@ def main():
                     model.to(DEVICE)
                     model.eval()
 
-                    # -------- Collect classes up to task t --------
+                    #  Collect classes up to task t 
                     seen_classes = {}
                     for t in range(1, task_id + 1):
                         seen_classes.update(tasks[t]["selected_classes"])
 
-                    # -------- Build test loader (joint) --------
+
                     cfg_joint = tasks[1].copy()
                     cfg_joint["selected_classes"] = seen_classes
                     cfg_joint["train"] = False
                     test_loader = make_loader(cfg_joint, train=False)
 
-                    # -------- Merge prototypes up to task t --------
+                    #  Merge prototypes up to task t 
                     joint_prototypes = {}
                     for t in range(1, task_id + 1):
                         joint_prototypes.update(all_prototypes[t])
 
-                    # -------- Evaluate --------
+                    # Evaluate 
                     acc = test_with_prototypes(
                         model, test_loader, joint_prototypes, DEVICE
                     )
@@ -588,13 +586,12 @@ def main():
                     cil_proto_acc[task_id] = acc
                     print(f"CIL Prototype ACC of task {task_id}: {acc:.2f}%")
 
-                # -------- Average CIL accuracy --------
                 avg_cil = sum(cil_proto_acc.values()) / len(cil_proto_acc)
 
 
                 for t, a in cil_proto_acc.items():
                     print(f"Task {t}: {a:.2f}%")
-                print(f"\n ---------------- Prototyping: Average CIL Accuracy = {avg_cil:.2f}%")
+                print(f"\n ########################## Prototyping: Average CIL Accuracy = {avg_cil:.2f}%")
 
               
 
@@ -602,6 +599,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
