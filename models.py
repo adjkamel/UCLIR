@@ -8,9 +8,7 @@ import torch.optim
 from torchvision import datasets,transforms
 
   
-### supervised
- 
-### 3 feature levels
+
  
 class OneLevel(nn.Module):
     def __init__(self, channel, feat_map, kernel):
