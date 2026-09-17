@@ -169,6 +169,15 @@ python main.py --experiment 3 --encoder SideNets --lear_rep --no-eval --seeds 0 
 python main.py --experiment 3 --encoder SideNets --no-lear_rep --eval --CIL --TIL --seeds 0 1 2 3 4
 ```
 
+### Visualization of heatmaps of early classes across tasks
+
+
+```
+python viz_forgetting.py --experiment 1 --seed 0    # source_task=1, eval_tasks=1 2 3 4 5
+python viz_forgetting.py --experiment 3 --seed 0    # source_task=1, eval_tasks=1 2 3 4 5
+python viz_forgetting.py --experiment 4 --seed 0    # source_task=3, eval_tasks=3 5 7 10
+```
+
 ## Outputs
 
 **Checkpoints** (`checkpoints/`) — one file per encoder, experiment, seed, and
